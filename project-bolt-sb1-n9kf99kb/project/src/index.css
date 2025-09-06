@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hebrew font support and RTL optimizations */
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, 'Segoe UI', 'Arial', 'Tahoma', 'David', sans-serif;
+  }
+  
+  [dir="rtl"] {
+    direction: rtl;
+  }
+  
+  /* RTL-specific utilities */
+  .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+    margin-left: calc(var(--tw-space-x) * var(--tw-space-x-reverse));
+    margin-right: calc(var(--tw-space-x) * calc(1 - var(--tw-space-x-reverse)));
+  }
+}
+
+/* Custom scrollbar for RTL */
+@layer components {
+  .rtl-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f8fafc;
+  }
+  
+  .rtl-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .rtl-scrollbar::-webkit-scrollbar-track {
+    background: #f8fafc;
+  }
+  
+  .rtl-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 3px;
+  }
+  
+  .rtl-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+
+/* Swagger UI RTL Support */
+.swagger-ui {
+  font-family: 'Segoe UI', 'Arial', 'Tahoma', 'David', sans-serif !important;
+}
+
+.swagger-ui .info {
+  margin: 20px 0;
+}
+
+.swagger-ui .info .title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #3b4151;
+}
+
+.swagger-ui .scheme-container {
+  background: #f7f7f7;
+  border-radius: 4px;
+  padding: 15px;
+  margin: 20px 0;
+}
+
+.swagger-ui .opblock {
+  margin: 0 0 15px 0;
+  border-radius: 4px;
+  box-shadow: 0 3px 20px 0 rgba(0,0,0,.1);
+}
+
+.swagger-ui .opblock .opblock-summary {
+  padding: 15px;
+  cursor: pointer;
+}
+
+.swagger-ui .opblock.opblock-get {
+  border-color: #61affe;
+  background: rgba(97,175,254,.1);
+}
+
+.swagger-ui .opblock.opblock-post {
+  border-color: #49cc90;
+  background: rgba(73,204,144,.1);
+}
+
+.swagger-ui .opblock.opblock-put {
+  border-color: #fca130;
+  background: rgba(252,161,48,.1);
+}
+
+.swagger-ui .opblock.opblock-delete {
+  border-color: #f93e3e;
+  background: rgba(249,62,62,.1);
+}
+
+  /* Prose styling for Hebrew content */
+  .prose {
+    max-width: none;
+  }
+  
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .prose h4,
+  .prose h5,
+  .prose h6 {
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  
+  .prose h1 {
+    font-size: 2.25rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+  }
+  
+  .prose h2 {
+    font-size: 1.875rem;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.25rem;
+  }
+  
+  .prose h3 {
+    font-size: 1.5rem;
+  }
+  
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+  
+  .prose ul,
+  .prose ol {
+    margin-bottom: 1rem;
+    padding-right: 1.5rem;
+  }
+  
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .prose code {
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+  }
+  
+  .prose pre {
+    background-color: #1f2937;
+    color: #f9fafb;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  
+  .prose blockquote {
+    border-right: 4px solid #3b82f6;
+    padding-right: 1rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #6b7280;
+  }
+  
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  
+  .prose th,
+  .prose td {
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    text-align: right;
+  }
+  
+  .prose th {
+    background-color: #f9fafb;
+    font-weight: 600;
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+  
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Focus styles for accessibility */
+@layer base {
+  *:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  
+  button:focus,
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .dark {
+    --tw-bg-opacity: 1;
+    background-color: rgb(17 24 39 / var(--tw-bg-opacity));
+    color: rgb(243 244 246 / var(--tw-text-opacity));
+  }
+}
+
+/* CKEditor 5 RTL Support */
+.ck-editor__editable {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.ck-editor__editable p,
+.ck-editor__editable h1,
+.ck-editor__editable h2,
+.ck-editor__editable h3,
+.ck-editor__editable h4,
+.ck-editor__editable h5,
+.ck-editor__editable h6 {
+  text-align: right !important;
+}
+
+.ck-editor__editable ul,
+.ck-editor__editable ol {
+  padding-right: 40px !important;
+  padding-left: 0 !important;
+}
+
+.ck-editor__editable blockquote {
+  border-right: 5px solid #ccc !important;
+  border-left: none !important;
+  padding-right: 20px !important;
+  padding-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: right !important;
+}
+
+.ck-editor__editable table {
+  direction: rtl !important;
+}
+
+.ck-editor__editable table td,
+.ck-editor__editable table th {
+  text-align: right !important;
+}
+
+/* CKEditor Toolbar RTL */
+.ck-toolbar {
+  direction: ltr !important; /* Keep toolbar LTR for better UX */
+}
+
+/* Hebrew font support for CKEditor */
+.ck-editor__editable {
+  font-family: 'Segoe UI', 'Arial', 'Tahoma', 'David', sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+/* Custom CKEditor styling */
+.ck-editor {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+}
+
+.ck-editor__top {
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.ck-editor__editable {
+  min-height: 400px !important;
+  padding: 20px !important;
+}
+
+.ck-editor__editable:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
